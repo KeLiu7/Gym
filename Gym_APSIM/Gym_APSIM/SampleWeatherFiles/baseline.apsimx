@@ -1,0 +1,4121 @@
+{
+  "$type": "Models.Core.Simulations, Models",
+  "Version": 201,
+  "Name": "Simulations",
+  "ResourceName": null,
+  "Children": [
+    {
+      "$type": "Models.Memo, Models",
+      "Text": "Operation\n\nA conventional dryland maize simulation is constructed for 3 sites in eastern Australia (Emerald, Dalby & Gunnedah) that runs continuously for 15 years. Water, nutrient and organic matter pools are maintained continuously, accounting for crop addition/removal and decay processes, with management described as a \"responsive\" set of rules taken from conventional practise of the region. The most complex of these rules is sowing, which occurs during a specified calendar window when rainfall (X mm over Y days) and soil water (content greater than Z mm) criteria are met. Harvesting the crop will occur when the crop reaches physiological maturity. In general, the soil is not tilled (incorporating any surface residues) with the exception of sowing, when it will incorporate 95% of residues if the same residues weigh more than 3t/ha. No irrigation is applied. Fertilisers are applied to ensure at least 150kg/ha N is available at sowing. \n\nDuring the fallow period, weeds are controlled by herbicides, having no effect on soil or residue pools, but incurring a cost of control. Germination is modelled as a function of soil moisture & rainfall events; and the delay between germination & spraying is driven by thermal time accumulation.\n\nCO2 emissions are gathered from 4 sources: the change in soil carbon pools represents sequestration/emission at an equivalent of 3.67 g/g, N2O emissions at the rate of 298 g/g, herbicides at 26 g/g, ~~diesel at 2.98~~.\n\n\nEconomic parameters are derived from [Ag Margins](https://agmargins.net.au/Reports/Details/796bbcf3-bf65-4eaf-9a86-539be938d7dc) to provide a running cash balance of the farms operation.\n\nThere are two sets of outputs. Continuous state variables are in the Report table:\n\nName | Description\n---- | ----\nPAW | Available soil water content (mm, relative to LL15)\nNO3 | Available N (kg/ha)\nBiomass_kgha | Plant Biomass at instant\nGrain_kgha | Plant grain weight\nSOM | Surface Organic Matter pool weight \nRainfall | Rainfall \nRunoff | Rainfall that didnt infiltrate\nDrainage | Water leaving the bottom of the soil\nLeachNO3 | NO3 leached out (via drainage) from the soil\nCashBalance | Cash balance of income/ expenditure\n\n\nAccumulated (over the entire simulation) variables are in the Summary table\n\nName | Description\n---- | ----\nCashBalance | Final balance of income/ expenditure\nCO2_e | the CO2 (equivalent) sequestration/emission of the system\nRainfall | Rainfall \nRunoff | Rainfall that didnt infiltrate\nDrainage | Water leaving the bottom of the soil\nLeachNO3 | NO3 leached out (via drainage) from the soil\n",
+      "Name": "Operation",
+      "ResourceName": null,
+      "Children": [],
+      "Enabled": true,
+      "ReadOnly": false
+    },
+    {
+      "$type": "Models.Storage.DataStore, Models",
+      "CustomFileName": null,
+      "Name": "DataStore",
+      "ResourceName": null,
+      "Children": [],
+      "Enabled": true,
+      "ReadOnly": false
+    },
+    {
+      "$type": "Models.Graph, Models",
+      "Caption": null,
+      "Axis": [
+        {
+          "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+          "Title": null,
+          "Position": 3,
+          "Inverted": false,
+          "CrossesAtZero": false,
+          "LabelOnOneLine": false,
+          "Minimum": null,
+          "Maximum": null,
+          "Interval": null
+        },
+        {
+          "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+          "Title": null,
+          "Position": 0,
+          "Inverted": false,
+          "CrossesAtZero": false,
+          "LabelOnOneLine": false,
+          "Minimum": null,
+          "Maximum": null,
+          "Interval": null
+        }
+      ],
+      "LegendPosition": 0,
+      "LegendOrientation": 0,
+      "AnnotationLocation": 0,
+      "DisabledSeries": [],
+      "LegendOutsideGraph": false,
+      "Name": "SOM",
+      "ResourceName": null,
+      "Children": [
+        {
+          "$type": "Models.Series, Models",
+          "Type": 1,
+          "XAxis": 3,
+          "YAxis": 0,
+          "ColourArgb": 0,
+          "FactorToVaryColours": "SimulationName",
+          "FactorToVaryMarkers": null,
+          "FactorToVaryLines": null,
+          "Marker": 11,
+          "MarkerSize": 0,
+          "Line": 0,
+          "LineThickness": 0,
+          "TableName": "Report",
+          "XFieldName": "Date",
+          "YFieldName": "SOM",
+          "X2FieldName": null,
+          "Y2FieldName": null,
+          "ShowInLegend": true,
+          "IncludeSeriesNameInLegend": false,
+          "Cumulative": false,
+          "CumulativeX": false,
+          "Filter": null,
+          "Name": "Series",
+          "ResourceName": null,
+          "Children": [],
+          "Enabled": true,
+          "ReadOnly": false
+        }
+      ],
+      "Enabled": true,
+      "ReadOnly": false
+    },
+    {
+      "$type": "Models.Graph, Models",
+      "Caption": null,
+      "Axis": [
+        {
+          "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+          "Title": null,
+          "Position": 3,
+          "Inverted": false,
+          "CrossesAtZero": false,
+          "LabelOnOneLine": false,
+          "Minimum": null,
+          "Maximum": null,
+          "Interval": null
+        },
+        {
+          "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+          "Title": null,
+          "Position": 0,
+          "Inverted": false,
+          "CrossesAtZero": false,
+          "LabelOnOneLine": false,
+          "Minimum": null,
+          "Maximum": null,
+          "Interval": null
+        }
+      ],
+      "LegendPosition": 0,
+      "LegendOrientation": 0,
+      "AnnotationLocation": 0,
+      "DisabledSeries": [],
+      "LegendOutsideGraph": false,
+      "Name": "Cash Balance",
+      "ResourceName": null,
+      "Children": [
+        {
+          "$type": "Models.Series, Models",
+          "Type": 1,
+          "XAxis": 3,
+          "YAxis": 0,
+          "ColourArgb": 0,
+          "FactorToVaryColours": "SimulationName",
+          "FactorToVaryMarkers": null,
+          "FactorToVaryLines": null,
+          "Marker": 11,
+          "MarkerSize": 0,
+          "Line": 0,
+          "LineThickness": 0,
+          "TableName": "Report",
+          "XFieldName": "Date",
+          "YFieldName": "CashBalance",
+          "X2FieldName": null,
+          "Y2FieldName": null,
+          "ShowInLegend": false,
+          "IncludeSeriesNameInLegend": false,
+          "Cumulative": false,
+          "CumulativeX": false,
+          "Filter": null,
+          "Name": "Series",
+          "ResourceName": null,
+          "Children": [],
+          "Enabled": true,
+          "ReadOnly": false
+        }
+      ],
+      "Enabled": true,
+      "ReadOnly": false
+    },
+    {
+      "$type": "Models.Graph, Models",
+      "Caption": null,
+      "Axis": [
+        {
+          "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+          "Title": null,
+          "Position": 3,
+          "Inverted": false,
+          "CrossesAtZero": false,
+          "LabelOnOneLine": false,
+          "Minimum": null,
+          "Maximum": null,
+          "Interval": null
+        },
+        {
+          "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+          "Title": null,
+          "Position": 0,
+          "Inverted": false,
+          "CrossesAtZero": false,
+          "LabelOnOneLine": false,
+          "Minimum": null,
+          "Maximum": null,
+          "Interval": null
+        }
+      ],
+      "LegendPosition": 0,
+      "LegendOrientation": 0,
+      "AnnotationLocation": 0,
+      "DisabledSeries": [],
+      "LegendOutsideGraph": false,
+      "Name": "CO2_e",
+      "ResourceName": null,
+      "Children": [
+        {
+          "$type": "Models.Series, Models",
+          "Type": 1,
+          "XAxis": 3,
+          "YAxis": 0,
+          "ColourArgb": 0,
+          "FactorToVaryColours": "SimulationName",
+          "FactorToVaryMarkers": null,
+          "FactorToVaryLines": null,
+          "Marker": 11,
+          "MarkerSize": 0,
+          "Line": 0,
+          "LineThickness": 0,
+          "TableName": "Report",
+          "XFieldName": "Date",
+          "YFieldName": "CO2_e",
+          "X2FieldName": null,
+          "Y2FieldName": null,
+          "ShowInLegend": false,
+          "IncludeSeriesNameInLegend": false,
+          "Cumulative": false,
+          "CumulativeX": false,
+          "Filter": null,
+          "Name": "Series",
+          "ResourceName": null,
+          "Children": [],
+          "Enabled": true,
+          "ReadOnly": false
+        }
+      ],
+      "Enabled": true,
+      "ReadOnly": false
+    },
+    {
+      "$type": "Models.Factorial.Experiment, Models",
+      "DisabledSimNames": null,
+      "Name": "Experiment",
+      "ResourceName": null,
+      "Children": [
+        {
+          "$type": "Models.Factorial.Factors, Models",
+          "Name": "Factors",
+          "ResourceName": null,
+          "Children": [
+            {
+              "$type": "Models.Factorial.Permutation, Models",
+              "Name": "Permutation",
+              "ResourceName": null,
+              "Children": [
+                {
+                  "$type": "Models.Factorial.Factor, Models",
+                  "Specification": "",
+                  "Name": "Site",
+                  "ResourceName": null,
+                  "Children": [
+                    {
+                      "$type": "Models.Factorial.CompositeFactor, Models",
+                      "Specifications": [
+                        "[Soil]",
+                        "[Weather]"
+                      ],
+                      "Paths": null,
+                      "Values": null,
+                      "Name": "Emerald",
+                      "ResourceName": null,
+                      "Children": [
+                        {
+                          "$type": "Models.Soils.Soil, Models",
+                          "RecordNumber": 140,
+                          "ASCOrder": "Vertosol",
+                          "ASCSubOrder": "Black",
+                          "SoilType": "Black Vertosol",
+                          "LocalName": null,
+                          "Site": "Emerald",
+                          "NearestTown": "Emerald",
+                          "Region": "Central Highlands",
+                          "State": "Queensland",
+                          "Country": "Australia",
+                          "NaturalVegetation": null,
+                          "ApsoilNumber": "911",
+                          "Latitude": -23.5211083,
+                          "Longitude": 148.1229417,
+                          "LocationAccuracy": null,
+                          "YearOfSampling": "0",
+                          "DataSource": "Collected by Brett Cocks (CES) for NVT.",
+                          "Comments": "Clay - ",
+                          "Name": "Black Vertosol (Emerald No911)",
+                          "ResourceName": null,
+                          "Children": [
+                            {
+                              "$type": "Models.Soils.Physical, Models",
+                              "Thickness": [
+                                150.0,
+                                150.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0
+                              ],
+                              "ParticleSizeSand": [
+                                5.0,
+                                5.0,
+                                5.0,
+                                5.0,
+                                5.0,
+                                5.0,
+                                5.0
+                              ],
+                              "ParticleSizeSilt": [
+                                65.0,
+                                65.0,
+                                65.0,
+                                65.0,
+                                65.0,
+                                65.0,
+                                65.0
+                              ],
+                              "ParticleSizeClay": [
+                                30.0,
+                                30.0,
+                                30.0,
+                                30.0,
+                                30.0,
+                                30.0,
+                                30.0
+                              ],
+                              "Rocks": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "Texture": null,
+                              "BD": [
+                                1.422,
+                                1.431,
+                                1.46,
+                                1.44,
+                                1.416,
+                                1.394,
+                                1.407
+                              ],
+                              "AirDry": [
+                                0.062,
+                                0.118,
+                                0.153,
+                                0.153,
+                                0.153,
+                                0.153,
+                                0.153
+                              ],
+                              "LL15": [
+                                0.124,
+                                0.148,
+                                0.153,
+                                0.153,
+                                0.153,
+                                0.153,
+                                0.153
+                              ],
+                              "DUL": [
+                                0.384,
+                                0.379,
+                                0.353,
+                                0.365,
+                                0.387,
+                                0.401,
+                                0.396
+                              ],
+                              "SAT": [
+                                0.434,
+                                0.429,
+                                0.403,
+                                0.415,
+                                0.437,
+                                0.451,
+                                0.446
+                              ],
+                              "KS": null,
+                              "BDMetadata": [
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility"
+                              ],
+                              "AirDryMetadata": [
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data"
+                              ],
+                              "LL15Metadata": [
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data"
+                              ],
+                              "DULMetadata": [
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility"
+                              ],
+                              "SATMetadata": [
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data"
+                              ],
+                              "KSMetadata": null,
+                              "RocksMetadata": [
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated"
+                              ],
+                              "TextureMetadata": null,
+                              "ParticleSizeSandMetadata": [
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated"
+                              ],
+                              "ParticleSizeSiltMetadata": [
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated"
+                              ],
+                              "ParticleSizeClayMetadata": [
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated"
+                              ],
+                              "Name": "Physical",
+                              "ResourceName": null,
+                              "Children": [
+                                {
+                                  "$type": "Models.Soils.SoilCrop, Models",
+                                  "LL": [
+                                    0.124,
+                                    0.148,
+                                    0.153,
+                                    0.165,
+                                    0.232,
+                                    0.291,
+                                    0.349
+                                  ],
+                                  "KL": [
+                                    0.06,
+                                    0.06,
+                                    0.06,
+                                    0.04,
+                                    0.04,
+                                    0.02,
+                                    0.01
+                                  ],
+                                  "XF": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                  ],
+                                  "LLMetadata": [
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility"
+                                  ],
+                                  "KLMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "XFMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "Name": "wheatSoil",
+                                  "ResourceName": null,
+                                  "Children": [],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                },
+                                {
+                                  "$type": "Models.Soils.SoilCrop, Models",
+                                  "LL": [
+                                    0.124,
+                                    0.148,
+                                    0.153,
+                                    0.165,
+                                    0.232,
+                                    0.291,
+                                    0.349
+                                  ],
+                                  "KL": [
+                                    0.06,
+                                    0.06,
+                                    0.06,
+                                    0.04,
+                                    0.04,
+                                    0.02,
+                                    0.01
+                                  ],
+                                  "XF": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                  ],
+                                  "LLMetadata": [
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility"
+                                  ],
+                                  "KLMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "XFMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "Name": "SCRUMSoil",
+                                  "ResourceName": null,
+                                  "Children": [],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                },
+                                {
+                                  "$type": "Models.Soils.SoilCrop, Models",
+                                  "LL": [
+                                    0.124,
+                                    0.148,
+                                    0.153,
+                                    0.28,
+                                    0.312,
+                                    0.341,
+                                    0.35
+                                  ],
+                                  "KL": [
+                                    0.07,
+                                    0.07,
+                                    0.07,
+                                    0.05,
+                                    0.05,
+                                    0.04,
+                                    0.03
+                                  ],
+                                  "XF": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                  ],
+                                  "LLMetadata": [
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated"
+                                  ],
+                                  "KLMetadata": [
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated"
+                                  ],
+                                  "XFMetadata": [
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated"
+                                  ],
+                                  "Name": "SorghumSoil",
+                                  "ResourceName": null,
+                                  "Children": [],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                },
+                                {
+                                  "$type": "Models.Soils.SoilCrop, Models",
+                                  "LL": [
+                                    0.124,
+                                    0.148,
+                                    0.153,
+                                    0.267,
+                                    0.299,
+                                    0.327,
+                                    0.346
+                                  ],
+                                  "KL": [
+                                    0.1,
+                                    0.1,
+                                    0.1,
+                                    0.1,
+                                    0.09,
+                                    0.07,
+                                    0.05
+                                  ],
+                                  "XF": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                  ],
+                                  "LLMetadata": [
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated"
+                                  ],
+                                  "KLMetadata": [
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated"
+                                  ],
+                                  "XFMetadata": [
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated",
+                                    "Estimated"
+                                  ],
+                                  "Name": "CottonSoil",
+                                  "ResourceName": null,
+                                  "Children": [],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                },
+                                {
+                                  "$type": "Models.Soils.SoilCrop, Models",
+                                  "LL": [
+                                    0.124,
+                                    0.148,
+                                    0.153,
+                                    0.165,
+                                    0.232,
+                                    0.291,
+                                    0.349
+                                  ],
+                                  "KL": [
+                                    0.06,
+                                    0.06,
+                                    0.06,
+                                    0.04,
+                                    0.04,
+                                    0.02,
+                                    0.01
+                                  ],
+                                  "XF": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                  ],
+                                  "LLMetadata": [
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility"
+                                  ],
+                                  "KLMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "XFMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "Name": "maizeSoil",
+                                  "ResourceName": null,
+                                  "Children": [],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                }
+                              ],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.WaterModel.WaterBalance, Models",
+                              "SummerDate": "1-Nov",
+                              "SummerU": 6.0,
+                              "SummerCona": 3.5,
+                              "WinterDate": "1-Apr",
+                              "WinterU": 2.0,
+                              "WinterCona": 2.0,
+                              "DiffusConst": 40.0,
+                              "DiffusSlope": 16.0,
+                              "Salb": 0.12,
+                              "CN2Bare": 73.0,
+                              "CNRed": 20.0,
+                              "CNCov": 0.8,
+                              "DischargeWidth": "NaN",
+                              "CatchmentArea": "NaN",
+                              "PSIDul": -100.0,
+                              "Thickness": [
+                                150.0,
+                                150.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0
+                              ],
+                              "SWCON": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3
+                              ],
+                              "KLAT": null,
+                              "Name": "SoilWater",
+                              "ResourceName": "WaterBalance",
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Organic, Models",
+                              "FOMCNRatio": 40.0,
+                              "Thickness": [
+                                150.0,
+                                150.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0
+                              ],
+                              "Carbon": [
+                                1.24,
+                                1.24,
+                                1.25,
+                                1.1,
+                                0.71,
+                                0.34,
+                                0.34
+                              ],
+                              "CarbonUnits": 0,
+                              "SoilCNRatio": [
+                                12.0,
+                                12.0,
+                                12.0,
+                                12.0,
+                                12.0,
+                                12.0,
+                                12.0
+                              ],
+                              "FBiom": [
+                                0.04,
+                                0.02,
+                                0.02,
+                                0.02,
+                                0.01,
+                                0.01,
+                                0.01
+                              ],
+                              "FInert": [
+                                0.4,
+                                0.5,
+                                0.7,
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                              ],
+                              "FOM": [
+                                347.129,
+                                270.344,
+                                163.972,
+                                99.454,
+                                60.322,
+                                36.587,
+                                22.191
+                              ],
+                              "CarbonMetadata": null,
+                              "FOMMetadata": null,
+                              "Name": "Organic",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Chemical, Models",
+                              "Thickness": [
+                                150.0,
+                                150.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0
+                              ],
+                              "PH": [
+                                7.7,
+                                8.3,
+                                8.5,
+                                8.6,
+                                8.2,
+                                7.6,
+                                7.7
+                              ],
+                              "PHUnits": 0,
+                              "EC": [
+                                0.2,
+                                0.3,
+                                0.5,
+                                0.8,
+                                1.0,
+                                1.3,
+                                1.3
+                              ],
+                              "ESP": null,
+                              "CEC": null,
+                              "ECMetadata": [
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data"
+                              ],
+                              "CLMetadata": [
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data"
+                              ],
+                              "CECMetadata": null,
+                              "ESPMetadata": null,
+                              "PHMetadata": [
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data",
+                                "Unknown source or quality of data"
+                              ],
+                              "Name": "Chemical",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Nutrients.Nutrient, Models",
+                              "Name": "Nutrient",
+                              "ResourceName": "Nutrient",
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Solute, Models",
+                              "Thickness": [
+                                300.0
+                              ],
+                              "InitialValues": [
+                                100.0
+                              ],
+                              "InitialValuesUnits": 1,
+                              "WaterTableConcentration": 0.0,
+                              "D0": 0.0,
+                              "Exco": null,
+                              "FIP": null,
+                              "DepthConstant": 0.0,
+                              "MaxDepthSoluteAccessible": 0.0,
+                              "RunoffEffectivenessAtMovingSolute": 0.0,
+                              "MaxEffectiveRunoff": 0.0,
+                              "ConcInSolution": null,
+                              "Name": "NO3",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Solute, Models",
+                              "Thickness": [
+                                600.0
+                              ],
+                              "InitialValues": [
+                                0.0
+                              ],
+                              "InitialValuesUnits": 0,
+                              "WaterTableConcentration": 0.0,
+                              "D0": 0.0,
+                              "Exco": null,
+                              "FIP": null,
+                              "DepthConstant": 0.0,
+                              "MaxDepthSoluteAccessible": 0.0,
+                              "RunoffEffectivenessAtMovingSolute": 0.0,
+                              "MaxEffectiveRunoff": 0.0,
+                              "ConcInSolution": null,
+                              "Name": "NH4",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Solute, Models",
+                              "Thickness": [
+                                150.0,
+                                150.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0
+                              ],
+                              "InitialValues": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "InitialValuesUnits": 1,
+                              "WaterTableConcentration": 0.0,
+                              "D0": 0.0,
+                              "Exco": null,
+                              "FIP": null,
+                              "DepthConstant": 0.0,
+                              "MaxDepthSoluteAccessible": 0.0,
+                              "RunoffEffectivenessAtMovingSolute": 0.0,
+                              "MaxEffectiveRunoff": 0.0,
+                              "ConcInSolution": null,
+                              "Name": "Urea",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Water, Models",
+                              "Thickness": [
+                                150.0,
+                                150.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0
+                              ],
+                              "InitialValues": [
+                                0.174,
+                                0.193,
+                                0.192,
+                                0.194,
+                                0.198,
+                                0.201,
+                                0.2
+                              ],
+                              "FilledFromTop": false,
+                              "Name": "Water",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.SoilTemp.SoilTemperature, Models",
+                              "Thickness": null,
+                              "InitialValues": null,
+                              "Name": "CERESSoilTemperature",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            }
+                          ],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        },
+                        {
+                          "$type": "Models.Climate.SimpleWeather, Models",
+                          "ConstantsFile": null,
+                          "_fileName": "emerald.met",
+                          "ExcelWorkSheetName": null,
+                          "Name": "Emerald met",
+                          "ResourceName": null,
+                          "Children": [],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        }
+                      ],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Factorial.CompositeFactor, Models",
+                      "Specifications": [
+                        "[Soil]",
+                        "[Weather]"
+                      ],
+                      "Paths": null,
+                      "Values": null,
+                      "Name": "Dalby",
+                      "ResourceName": null,
+                      "Children": [
+                        {
+                          "$type": "Models.Soils.Soil, Models",
+                          "RecordNumber": 30,
+                          "ASCOrder": "Vertosol",
+                          "ASCSubOrder": "Black",
+                          "SoilType": "Black Vertosol",
+                          "LocalName": null,
+                          "Site": "Dalby",
+                          "NearestTown": "Dalby, Q 4405",
+                          "Region": "Darling Downs and Granite Belt",
+                          "State": "Queensland",
+                          "Country": "Australia",
+                          "NaturalVegetation": null,
+                          "ApsoilNumber": "27",
+                          "Latitude": -27.1229551,
+                          "Longitude": 151.3054008,
+                          "LocationAccuracy": " +/- 20m",
+                          "YearOfSampling": "0",
+                          "DataSource": "CSIRO Sustainable Ecosystems, Toowoomba",
+                          "Comments": "Clay - Toowoomba - Wheat ll,xf copied from sorghum. Wheat kl is just default apsim kl values for wheat. ",
+                          "Name": "Black Vertosol-Bongeen (Dalby No027)",
+                          "ResourceName": null,
+                          "Children": [
+                            {
+                              "$type": "Models.Soils.Physical, Models",
+                              "Thickness": [
+                                150.0,
+                                150.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0
+                              ],
+                              "ParticleSizeSand": [
+                                5.0,
+                                5.0,
+                                5.0,
+                                5.0,
+                                5.0,
+                                5.0,
+                                5.0
+                              ],
+                              "ParticleSizeSilt": [
+                                65.0,
+                                65.0,
+                                65.0,
+                                65.0,
+                                65.0,
+                                65.0,
+                                65.0
+                              ],
+                              "ParticleSizeClay": [
+                                30.0,
+                                30.0,
+                                30.0,
+                                30.0,
+                                30.0,
+                                30.0,
+                                30.0
+                              ],
+                              "Rocks": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "Texture": null,
+                              "BD": [
+                                1.25,
+                                1.31,
+                                1.23,
+                                1.24,
+                                1.25,
+                                1.26,
+                                1.29
+                              ],
+                              "AirDry": [
+                                0.115,
+                                0.184,
+                                0.23,
+                                0.23,
+                                0.23,
+                                0.23,
+                                0.23
+                              ],
+                              "LL15": [
+                                0.23,
+                                0.23,
+                                0.23,
+                                0.23,
+                                0.23,
+                                0.23,
+                                0.23
+                              ],
+                              "DUL": [
+                                0.45,
+                                0.43,
+                                0.46,
+                                0.45,
+                                0.45,
+                                0.44,
+                                0.43
+                              ],
+                              "SAT": [
+                                0.5,
+                                0.48,
+                                0.51,
+                                0.5,
+                                0.5,
+                                0.49,
+                                0.48
+                              ],
+                              "KS": null,
+                              "BDMetadata": [
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility"
+                              ],
+                              "AirDryMetadata": [
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge"
+                              ],
+                              "LL15Metadata": [
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge"
+                              ],
+                              "DULMetadata": [
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility"
+                              ],
+                              "SATMetadata": [
+                                "Calculated from measured, estimated or calculated BD",
+                                "Calculated from measured, estimated or calculated BD",
+                                "Calculated from measured, estimated or calculated BD",
+                                "Calculated from measured, estimated or calculated BD",
+                                "Calculated from measured, estimated or calculated BD",
+                                "Calculated from measured, estimated or calculated BD",
+                                "Calculated from measured, estimated or calculated BD"
+                              ],
+                              "KSMetadata": null,
+                              "RocksMetadata": [
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated"
+                              ],
+                              "TextureMetadata": null,
+                              "ParticleSizeSandMetadata": [
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated"
+                              ],
+                              "ParticleSizeSiltMetadata": [
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated"
+                              ],
+                              "ParticleSizeClayMetadata": [
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated"
+                              ],
+                              "Name": "Physical",
+                              "ResourceName": null,
+                              "Children": [
+                                {
+                                  "$type": "Models.Soils.SoilCrop, Models",
+                                  "LL": [
+                                    0.23,
+                                    0.24,
+                                    0.29,
+                                    0.34,
+                                    0.37,
+                                    0.38,
+                                    0.39
+                                  ],
+                                  "KL": [
+                                    0.06,
+                                    0.06,
+                                    0.06,
+                                    0.04,
+                                    0.04,
+                                    0.02,
+                                    0.01
+                                  ],
+                                  "XF": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                  ],
+                                  "LLMetadata": [
+                                    "Estimated based on local knowledge",
+                                    "Estimated based on local knowledge",
+                                    "Estimated based on local knowledge",
+                                    "Estimated based on local knowledge",
+                                    "Estimated based on local knowledge",
+                                    "Estimated based on local knowledge",
+                                    "Estimated based on local knowledge"
+                                  ],
+                                  "KLMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "XFMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "Name": "wheatSoil",
+                                  "ResourceName": null,
+                                  "Children": [],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                },
+                                {
+                                  "$type": "Models.Soils.SoilCrop, Models",
+                                  "LL": [
+                                    0.23,
+                                    0.23,
+                                    0.23,
+                                    0.26,
+                                    0.3,
+                                    0.33,
+                                    0.37
+                                  ],
+                                  "KL": [
+                                    0.1,
+                                    0.1,
+                                    0.1,
+                                    0.1,
+                                    0.09,
+                                    0.07,
+                                    0.05
+                                  ],
+                                  "XF": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                  ],
+                                  "LLMetadata": [
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility"
+                                  ],
+                                  "KLMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "XFMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "Name": "cottonSoil",
+                                  "ResourceName": null,
+                                  "Children": [],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                },
+                                {
+                                  "$type": "Models.Soils.SoilCrop, Models",
+                                  "LL": [
+                                    0.23,
+                                    0.24,
+                                    0.29,
+                                    0.34,
+                                    0.37,
+                                    0.38,
+                                    0.39
+                                  ],
+                                  "KL": [
+                                    0.07,
+                                    0.07,
+                                    0.07,
+                                    0.05,
+                                    0.05,
+                                    0.04,
+                                    0.03
+                                  ],
+                                  "XF": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                  ],
+                                  "LLMetadata": [
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility"
+                                  ],
+                                  "KLMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "XFMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "Name": "sorghumSoil",
+                                  "ResourceName": null,
+                                  "Children": [],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                },
+                                {
+                                  "$type": "Models.Soils.SoilCrop, Models",
+                                  "LL": [
+                                    0.23,
+                                    0.24,
+                                    0.29,
+                                    0.34,
+                                    0.37,
+                                    0.38,
+                                    0.39
+                                  ],
+                                  "KL": [
+                                    0.06,
+                                    0.06,
+                                    0.06,
+                                    0.04,
+                                    0.04,
+                                    0.02,
+                                    0.01
+                                  ],
+                                  "XF": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                  ],
+                                  "LLMetadata": [
+                                    "Estimated based on local knowledge",
+                                    "Estimated based on local knowledge",
+                                    "Estimated based on local knowledge",
+                                    "Estimated based on local knowledge",
+                                    "Estimated based on local knowledge",
+                                    "Estimated based on local knowledge",
+                                    "Estimated based on local knowledge"
+                                  ],
+                                  "KLMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "XFMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "Name": "SCRUMSoil",
+                                  "ResourceName": null,
+                                  "Children": [],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                },
+                                {
+                                  "$type": "Models.Soils.SoilCrop, Models",
+                                  "LL": [
+                                    0.23,
+                                    0.24,
+                                    0.29,
+                                    0.34,
+                                    0.37,
+                                    0.38,
+                                    0.39
+                                  ],
+                                  "KL": [
+                                    0.07,
+                                    0.07,
+                                    0.07,
+                                    0.05,
+                                    0.05,
+                                    0.04,
+                                    0.03
+                                  ],
+                                  "XF": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                  ],
+                                  "LLMetadata": [
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility"
+                                  ],
+                                  "KLMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "XFMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "Name": "maizeSoil",
+                                  "ResourceName": null,
+                                  "Children": [],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                }
+                              ],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.WaterModel.WaterBalance, Models",
+                              "SummerDate": "1-Nov",
+                              "SummerU": 6.0,
+                              "SummerCona": 3.5,
+                              "WinterDate": "1-Apr",
+                              "WinterU": 4.0,
+                              "WinterCona": 2.5,
+                              "DiffusConst": 40.0,
+                              "DiffusSlope": 16.0,
+                              "Salb": 0.12,
+                              "CN2Bare": 73.0,
+                              "CNRed": 20.0,
+                              "CNCov": 0.8,
+                              "DischargeWidth": "NaN",
+                              "CatchmentArea": "NaN",
+                              "PSIDul": -100.0,
+                              "Thickness": [
+                                150.0,
+                                150.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0
+                              ],
+                              "SWCON": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3
+                              ],
+                              "KLAT": null,
+                              "Name": "SoilWater",
+                              "ResourceName": "WaterBalance",
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Organic, Models",
+                              "FOMCNRatio": 40.0,
+                              "Thickness": [
+                                150.0,
+                                150.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0
+                              ],
+                              "Carbon": [
+                                0.915384615384615,
+                                0.776923076923077,
+                                0.346153846153846,
+                                0.230769230769231,
+                                0.153846153846154,
+                                0.123076923076923,
+                                0.130769230769231
+                              ],
+                              "CarbonUnits": 1,
+                              "SoilCNRatio": [
+                                12.0,
+                                12.0,
+                                12.0,
+                                12.0,
+                                12.0,
+                                12.0,
+                                12.0
+                              ],
+                              "FBiom": [
+                                0.04,
+                                0.02,
+                                0.02,
+                                0.02,
+                                0.01,
+                                0.01,
+                                0.01
+                              ],
+                              "FInert": [
+                                0.4,
+                                0.6,
+                                0.8,
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                              ],
+                              "FOM": [
+                                347.1290323127564,
+                                270.3443621919937,
+                                163.97214434990104,
+                                99.45413288704063,
+                                60.32198083112468,
+                                36.58713082867487,
+                                22.1912165985086
+                              ],
+                              "CarbonMetadata": null,
+                              "FOMMetadata": null,
+                              "Name": "Organic",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Chemical, Models",
+                              "Thickness": [
+                                150.0,
+                                150.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0
+                              ],
+                              "PH": [
+                                8.2,
+                                8.5,
+                                8.6,
+                                8.6,
+                                7.4,
+                                5.3,
+                                5.3
+                              ],
+                              "PHUnits": 0,
+                              "EC": null,
+                              "ESP": null,
+                              "CEC": null,
+                              "ECMetadata": null,
+                              "CLMetadata": null,
+                              "CECMetadata": null,
+                              "ESPMetadata": null,
+                              "PHMetadata": [
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge"
+                              ],
+                              "Name": "Chemical",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Nutrients.Nutrient, Models",
+                              "Name": "Nutrient",
+                              "ResourceName": "Nutrient",
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Solute, Models",
+                              "Thickness": [
+                                300.0
+                              ],
+                              "InitialValues": [
+                                100.0
+                              ],
+                              "InitialValuesUnits": 1,
+                              "WaterTableConcentration": 0.0,
+                              "D0": 0.0,
+                              "Exco": null,
+                              "FIP": null,
+                              "DepthConstant": 0.0,
+                              "MaxDepthSoluteAccessible": 0.0,
+                              "RunoffEffectivenessAtMovingSolute": 0.0,
+                              "MaxEffectiveRunoff": 0.0,
+                              "ConcInSolution": null,
+                              "Name": "NO3",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Solute, Models",
+                              "Thickness": [
+                                600.0
+                              ],
+                              "InitialValues": [
+                                0.0
+                              ],
+                              "InitialValuesUnits": 0,
+                              "WaterTableConcentration": 0.0,
+                              "D0": 0.0,
+                              "Exco": null,
+                              "FIP": null,
+                              "DepthConstant": 0.0,
+                              "MaxDepthSoluteAccessible": 0.0,
+                              "RunoffEffectivenessAtMovingSolute": 0.0,
+                              "MaxEffectiveRunoff": 0.0,
+                              "ConcInSolution": null,
+                              "Name": "NH4",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Solute, Models",
+                              "Thickness": [
+                                150.0,
+                                150.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0
+                              ],
+                              "InitialValues": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "InitialValuesUnits": 1,
+                              "WaterTableConcentration": 0.0,
+                              "D0": 0.0,
+                              "Exco": null,
+                              "FIP": null,
+                              "DepthConstant": 0.0,
+                              "MaxDepthSoluteAccessible": 0.0,
+                              "RunoffEffectivenessAtMovingSolute": 0.0,
+                              "MaxEffectiveRunoff": 0.0,
+                              "ConcInSolution": null,
+                              "Name": "Urea",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Water, Models",
+                              "Thickness": [
+                                150.0,
+                                150.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0
+                              ],
+                              "InitialValues": [
+                                0.275,
+                                0.271,
+                                0.278,
+                                0.275,
+                                0.275,
+                                0.273,
+                                0.271
+                              ],
+                              "FilledFromTop": false,
+                              "Name": "Water",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.SoilTemp.SoilTemperature, Models",
+                              "Thickness": null,
+                              "InitialValues": null,
+                              "Name": "CERESSoilTemperature",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            }
+                          ],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        },
+                        {
+                          "$type": "Models.Climate.SimpleWeather, Models",
+                          "ConstantsFile": null,
+                          "_fileName": "dalby.met",
+                          "ExcelWorkSheetName": null,
+                          "Name": "Dalby met",
+                          "ResourceName": null,
+                          "Children": [],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        }
+                      ],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Factorial.CompositeFactor, Models",
+                      "Specifications": [
+                        "[Soil]",
+                        "[Weather]",
+                        "[Manager].Script.StartDate = 1-oct",
+                        "[Manager].Script.EndDate = 15-nov"
+                      ],
+                      "Paths": null,
+                      "Values": null,
+                      "Name": "Gunnedah",
+                      "ResourceName": null,
+                      "Children": [
+                        {
+                          "$type": "Models.Soils.Soil, Models",
+                          "RecordNumber": 1086,
+                          "ASCOrder": "Vertosol",
+                          "ASCSubOrder": null,
+                          "SoilType": "Clay",
+                          "LocalName": null,
+                          "Site": "Kelvin",
+                          "NearestTown": "Kelvin",
+                          "Region": "North West Slopes and Plains",
+                          "State": "New South Wales",
+                          "Country": "Australia",
+                          "NaturalVegetation": null,
+                          "ApsoilNumber": "1174",
+                          "Latitude": -30.84705,
+                          "Longitude": 150.36885,
+                          "LocationAccuracy": "+/- 20m",
+                          "YearOfSampling": "2015",
+                          "DataSource": "Collected by Brett Cocks CSIRO Agriculture Toowoomba. Bill Manning and George Truman NSW North West Local Land Services Gunnedah NSW. For GRDC project Measureing and manageing soil water in Australian Agriculture.",
+                          "Comments": "Clay - Chickpea, wheat and sorghum CLL determined to 150 cm depth",
+                          "Name": "Black Vertosol (Kelvin No1174)",
+                          "ResourceName": null,
+                          "Children": [
+                            {
+                              "$type": "Models.Soils.Physical, Models",
+                              "Thickness": [
+                                150.0,
+                                150.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0
+                              ],
+                              "ParticleSizeSand": [
+                                27.92,
+                                13.71,
+                                24.77,
+                                11.34,
+                                10.99,
+                                14.2,
+                                11.17
+                              ],
+                              "ParticleSizeSilt": [
+                                30.39,
+                                26.12,
+                                27.04,
+                                21.23,
+                                32.41,
+                                19.52,
+                                34.36
+                              ],
+                              "ParticleSizeClay": [
+                                41.69,
+                                60.17,
+                                48.19,
+                                67.44,
+                                56.61,
+                                66.28,
+                                54.47
+                              ],
+                              "Rocks": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "Texture": null,
+                              "BD": [
+                                1.242,
+                                1.3,
+                                1.291,
+                                1.323,
+                                1.383,
+                                1.424,
+                                1.36
+                              ],
+                              "AirDry": [
+                                0.092,
+                                0.224,
+                                0.26,
+                                0.26,
+                                0.26,
+                                0.26,
+                                0.26
+                              ],
+                              "LL15": [
+                                0.183,
+                                0.28,
+                                0.26,
+                                0.26,
+                                0.26,
+                                0.26,
+                                0.26
+                              ],
+                              "DUL": [
+                                0.451,
+                                0.429,
+                                0.433,
+                                0.421,
+                                0.398,
+                                0.383,
+                                0.407
+                              ],
+                              "SAT": [
+                                0.501,
+                                0.479,
+                                0.483,
+                                0.471,
+                                0.448,
+                                0.433,
+                                0.457
+                              ],
+                              "KS": null,
+                              "BDMetadata": [
+                                "Calculated from gravimetric moisture when profile wet but drained",
+                                "Calculated from gravimetric moisture when profile wet but drained",
+                                "Calculated from gravimetric moisture when profile wet but drained",
+                                "Calculated from gravimetric moisture when profile wet but drained",
+                                "Calculated from gravimetric moisture when profile wet but drained",
+                                "Calculated from gravimetric moisture when profile wet but drained",
+                                "Calculated from gravimetric moisture when profile wet but drained"
+                              ],
+                              "AirDryMetadata": [
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge"
+                              ],
+                              "LL15Metadata": [
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge",
+                                "Estimated based on local knowledge"
+                              ],
+                              "DULMetadata": [
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility",
+                                "Field measured and checked for sensibility"
+                              ],
+                              "SATMetadata": [
+                                "Calculated from measured, estimated or calculated BD",
+                                "Calculated from measured, estimated or calculated BD",
+                                "Calculated from measured, estimated or calculated BD",
+                                "Calculated from measured, estimated or calculated BD",
+                                "Calculated from measured, estimated or calculated BD",
+                                "Calculated from measured, estimated or calculated BD",
+                                "Calculated from measured, estimated or calculated BD"
+                              ],
+                              "KSMetadata": null,
+                              "RocksMetadata": [
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated",
+                                "Calculated"
+                              ],
+                              "TextureMetadata": null,
+                              "ParticleSizeSandMetadata": [
+                                null,
+                                null,
+                                null,
+                                null,
+                                null,
+                                null,
+                                null
+                              ],
+                              "ParticleSizeSiltMetadata": [
+                                null,
+                                null,
+                                null,
+                                null,
+                                null,
+                                null,
+                                null
+                              ],
+                              "ParticleSizeClayMetadata": [
+                                null,
+                                null,
+                                null,
+                                null,
+                                null,
+                                null,
+                                null
+                              ],
+                              "Name": "Physical",
+                              "ResourceName": null,
+                              "Children": [
+                                {
+                                  "$type": "Models.Soils.SoilCrop, Models",
+                                  "LL": [
+                                    0.183,
+                                    0.293,
+                                    0.26,
+                                    0.278,
+                                    0.298,
+                                    0.298,
+                                    0.299
+                                  ],
+                                  "KL": [
+                                    0.06,
+                                    0.06,
+                                    0.06,
+                                    0.04,
+                                    0.04,
+                                    0.02,
+                                    0.01
+                                  ],
+                                  "XF": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    0.0
+                                  ],
+                                  "LLMetadata": [
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Estimated based on local knowledge"
+                                  ],
+                                  "KLMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "XFMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "Name": "wheatSoil",
+                                  "ResourceName": null,
+                                  "Children": [],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                },
+                                {
+                                  "$type": "Models.Soils.SoilCrop, Models",
+                                  "LL": [
+                                    0.215,
+                                    0.323,
+                                    0.309,
+                                    0.298,
+                                    0.327,
+                                    0.37,
+                                    0.37
+                                  ],
+                                  "KL": [
+                                    0.06,
+                                    0.06,
+                                    0.06,
+                                    0.04,
+                                    0.04,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "XF": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    0.0
+                                  ],
+                                  "LLMetadata": [
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Estimated based on local knowledge"
+                                  ],
+                                  "KLMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "XFMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "Name": "chickpeaSoil",
+                                  "ResourceName": null,
+                                  "Children": [],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                },
+                                {
+                                  "$type": "Models.Soils.SoilCrop, Models",
+                                  "LL": [
+                                    0.22,
+                                    0.28,
+                                    0.28,
+                                    0.31,
+                                    0.32,
+                                    0.33,
+                                    0.33
+                                  ],
+                                  "KL": [
+                                    0.07,
+                                    0.07,
+                                    0.07,
+                                    0.05,
+                                    0.05,
+                                    0.04,
+                                    0.03
+                                  ],
+                                  "XF": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    0.0
+                                  ],
+                                  "LLMetadata": [
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Estimated based on local knowledge"
+                                  ],
+                                  "KLMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "XFMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "Name": "sorghumSoil",
+                                  "ResourceName": null,
+                                  "Children": [],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                },
+                                {
+                                  "$type": "Models.Soils.SoilCrop, Models",
+                                  "LL": [
+                                    0.183,
+                                    0.293,
+                                    0.26,
+                                    0.278,
+                                    0.298,
+                                    0.298,
+                                    0.299
+                                  ],
+                                  "KL": [
+                                    0.06,
+                                    0.06,
+                                    0.06,
+                                    0.04,
+                                    0.04,
+                                    0.02,
+                                    0.01
+                                  ],
+                                  "XF": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    0.0
+                                  ],
+                                  "LLMetadata": [
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Estimated based on local knowledge"
+                                  ],
+                                  "KLMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "XFMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "Name": "SCRUMSoil",
+                                  "ResourceName": null,
+                                  "Children": [],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                },
+                                {
+                                  "$type": "Models.Soils.SoilCrop, Models",
+                                  "LL": [
+                                    0.22,
+                                    0.28,
+                                    0.28,
+                                    0.31,
+                                    0.32,
+                                    0.33,
+                                    0.33
+                                  ],
+                                  "KL": [
+                                    0.07,
+                                    0.07,
+                                    0.07,
+                                    0.05,
+                                    0.05,
+                                    0.04,
+                                    0.03
+                                  ],
+                                  "XF": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    0.0
+                                  ],
+                                  "LLMetadata": [
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Field measured and checked for sensibility",
+                                    "Estimated based on local knowledge"
+                                  ],
+                                  "KLMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "XFMetadata": [
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null
+                                  ],
+                                  "Name": "maizeSoil",
+                                  "ResourceName": null,
+                                  "Children": [],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                }
+                              ],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.WaterModel.WaterBalance, Models",
+                              "SummerDate": "1-Nov",
+                              "SummerU": 6.0,
+                              "SummerCona": 3.5,
+                              "WinterDate": "1-Apr",
+                              "WinterU": 2.0,
+                              "WinterCona": 2.0,
+                              "DiffusConst": 40.0,
+                              "DiffusSlope": 16.0,
+                              "Salb": 0.12,
+                              "CN2Bare": 73.0,
+                              "CNRed": 20.0,
+                              "CNCov": 0.8,
+                              "DischargeWidth": "NaN",
+                              "CatchmentArea": "NaN",
+                              "PSIDul": -100.0,
+                              "Thickness": [
+                                150.0,
+                                150.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0
+                              ],
+                              "SWCON": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3
+                              ],
+                              "KLAT": null,
+                              "Name": "SoilWater",
+                              "ResourceName": "WaterBalance",
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Organic, Models",
+                              "FOMCNRatio": 40.0,
+                              "Thickness": [
+                                150.0,
+                                150.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0
+                              ],
+                              "Carbon": [
+                                0.89,
+                                0.73,
+                                0.69,
+                                0.62,
+                                0.5,
+                                0.28,
+                                0.16
+                              ],
+                              "CarbonUnits": 1,
+                              "SoilCNRatio": [
+                                12.0,
+                                12.0,
+                                12.0,
+                                12.0,
+                                12.0,
+                                12.0,
+                                12.0
+                              ],
+                              "FBiom": [
+                                0.04,
+                                0.02,
+                                0.02,
+                                0.02,
+                                0.01,
+                                0.01,
+                                0.01
+                              ],
+                              "FInert": [
+                                0.4,
+                                0.5,
+                                0.7,
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                              ],
+                              "FOM": [
+                                347.129,
+                                270.344,
+                                163.972,
+                                99.454,
+                                60.322,
+                                36.587,
+                                22.191
+                              ],
+                              "CarbonMetadata": null,
+                              "FOMMetadata": null,
+                              "Name": "Organic",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Chemical, Models",
+                              "Thickness": [
+                                150.0,
+                                150.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0
+                              ],
+                              "PH": [
+                                7.7,
+                                7.8,
+                                8.1,
+                                8.3,
+                                8.7,
+                                8.9,
+                                8.9
+                              ],
+                              "PHUnits": 0,
+                              "EC": [
+                                0.36,
+                                0.234,
+                                0.253,
+                                0.322,
+                                0.36,
+                                0.36,
+                                0.396
+                              ],
+                              "ESP": [
+                                0.759878419452888,
+                                1.53804172558359,
+                                3.13596654969014,
+                                6.68202764976959,
+                                9.72845841351294,
+                                11.8429073176396,
+                                12.8192924004442
+                              ],
+                              "CEC": [
+                                40.796,
+                                40.311,
+                                40.179,
+                                39.06,
+                                37.416,
+                                34.451,
+                                31.515
+                              ],
+                              "ECMetadata": [
+                                "Measured",
+                                "Measured",
+                                "Measured",
+                                "Measured",
+                                "Measured",
+                                "Measured",
+                                "Measured"
+                              ],
+                              "CLMetadata": [
+                                "Measured",
+                                "Measured",
+                                "Measured",
+                                "Measured",
+                                "Measured",
+                                "Measured",
+                                "Measured"
+                              ],
+                              "CECMetadata": null,
+                              "ESPMetadata": [
+                                "C",
+                                "C",
+                                "C",
+                                "C",
+                                "C",
+                                "C",
+                                "C"
+                              ],
+                              "PHMetadata": [
+                                "Measured",
+                                "Measured",
+                                "Measured",
+                                "Measured",
+                                "Measured",
+                                "Measured",
+                                "Measured"
+                              ],
+                              "Name": "Chemical",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Nutrients.Nutrient, Models",
+                              "Name": "Nutrient",
+                              "ResourceName": "Nutrient",
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Solute, Models",
+                              "Thickness": [
+                                300.0
+                              ],
+                              "InitialValues": [
+                                100.0
+                              ],
+                              "InitialValuesUnits": 1,
+                              "WaterTableConcentration": 0.0,
+                              "D0": 0.0,
+                              "Exco": null,
+                              "FIP": null,
+                              "DepthConstant": 0.0,
+                              "MaxDepthSoluteAccessible": 0.0,
+                              "RunoffEffectivenessAtMovingSolute": 0.0,
+                              "MaxEffectiveRunoff": 0.0,
+                              "ConcInSolution": null,
+                              "Name": "NO3",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Solute, Models",
+                              "Thickness": [
+                                300.0
+                              ],
+                              "InitialValues": [
+                                0.0
+                              ],
+                              "InitialValuesUnits": 0,
+                              "WaterTableConcentration": 0.0,
+                              "D0": 0.0,
+                              "Exco": null,
+                              "FIP": null,
+                              "DepthConstant": 0.0,
+                              "MaxDepthSoluteAccessible": 0.0,
+                              "RunoffEffectivenessAtMovingSolute": 0.0,
+                              "MaxEffectiveRunoff": 0.0,
+                              "ConcInSolution": null,
+                              "Name": "NH4",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Solute, Models",
+                              "Thickness": [
+                                150.0,
+                                150.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0
+                              ],
+                              "InitialValues": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "InitialValuesUnits": 1,
+                              "WaterTableConcentration": 0.0,
+                              "D0": 0.0,
+                              "Exco": null,
+                              "FIP": null,
+                              "DepthConstant": 0.0,
+                              "MaxDepthSoluteAccessible": 0.0,
+                              "RunoffEffectivenessAtMovingSolute": 0.0,
+                              "MaxEffectiveRunoff": 0.0,
+                              "ConcInSolution": null,
+                              "Name": "Urea",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.Water, Models",
+                              "Thickness": [
+                                150.0,
+                                150.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0,
+                                300.0
+                              ],
+                              "InitialValues": [
+                                0.258,
+                                0.322,
+                                0.309,
+                                0.305,
+                                0.299,
+                                0.294,
+                                0.301
+                              ],
+                              "FilledFromTop": false,
+                              "Name": "Water",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Soils.SoilTemp.SoilTemperature, Models",
+                              "Thickness": null,
+                              "InitialValues": null,
+                              "Name": "CERESSoilTemperature",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            }
+                          ],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        },
+                        {
+                          "$type": "Models.Climate.SimpleWeather, Models",
+                          "ConstantsFile": null,
+                          "_fileName": "gunnedah.met",
+                          "ExcelWorkSheetName": null,
+                          "Name": "gunnedah met",
+                          "ResourceName": null,
+                          "Children": [],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        }
+                      ],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    }
+                  ],
+                  "Enabled": true,
+                  "ReadOnly": false
+                }
+              ],
+              "Enabled": true,
+              "ReadOnly": false
+            }
+          ],
+          "Enabled": true,
+          "ReadOnly": false
+        },
+        {
+          "$type": "Models.Core.Simulation, Models",
+          "Descriptors": null,
+          "Name": "Simulation",
+          "ResourceName": null,
+          "Children": [
+            {
+              "$type": "Models.Clock, Models",
+              "Start": "1980-01-01T00:00:00",
+              "End": "1990-12-31T00:00:00",
+              "Name": "Clock",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.Climate.SimpleWeather, Models",
+              "ConstantsFile": null,
+              "_fileName": "dalby.met",
+              "ExcelWorkSheetName": null,
+              "Name": "Weather",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.Summary, Models",
+              "Verbosity": 100,
+              "Name": "SummaryFile",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.Soils.Arbitrator.SoilArbitrator, Models",
+              "Name": "SoilArbitrator",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.Core.Zone, Models",
+              "Area": 1.0,
+              "Slope": 0.0,
+              "AspectAngle": 0.0,
+              "Altitude": 50.0,
+              "CanopyType": null,
+              "Name": "Field",
+              "ResourceName": null,
+              "Children": [
+                {
+                  "$type": "Models.Report, Models",
+                  "VariableNames": [
+                    "[Clock].Today as Date",
+                    "sum([Water].PAWmm) as PAW",
+                    "sum([NO3].kgha) as NO3",
+                    "[Maize].AboveGround.Wt * 10 as Biomass_kgha",
+                    "[Maize].Grain.Wt * 10 as Grain_kgha",
+                    "[Manager].Script.CashBalance as CashBalance",
+                    "[Manager].Script.CO2_e as CO2_e",
+                    "[SurfaceOrganicMatter].Wt as SOM",
+                    "[IWeather].Rain as Rain",
+                    "[ISoilWater].Runoff as Runoff",
+                    "[ISoilWater].Drainage as Drainage",
+                    "[ISoilWater].LeachNO3 as LeachNO3 "
+                  ],
+                  "EventNames": [
+                    "[Clock].DoReport"
+                  ],
+                  "GroupByVariableName": null,
+                  "Name": "Report",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Report, Models",
+                  "VariableNames": [
+                    "[Clock].Today as Date",
+                    "[Manager].Script.CashBalance as CashBalance",
+                    "[Manager].Script.CO2_e as CO2_e",
+                    "sum of [IWeather].Rain from [Clock].StartOfSimulation to [Clock].Today as Rain",
+                    "sum of [ISoilWater].Runoff from [Clock].StartOfSimulation to [Clock].Today  as Runoff",
+                    "sum of [ISoilWater].Drainage from [Clock].StartOfSimulation to [Clock].Today  as Drainage",
+                    "sum of [ISoilWater].LeachNO3 from [Clock].StartOfSimulation to [Clock].Today  as LeachNO3",
+                    "sum of [Fertiliser].NitrogenApplied from [Clock].StartOfSimulation to [Clock].Today  as NFertApplied",
+                    "[SurfaceOrganicMatter].Wt as SOMFinal ",
+                    "sum([NO3].kgha) as NO3Final"
+                  ],
+                  "EventNames": [
+                    "[Clock].EndOfSimulation"
+                  ],
+                  "GroupByVariableName": null,
+                  "Name": "Summary",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Soils.Soil, Models",
+                  "RecordNumber": 0,
+                  "ASCOrder": "Vertosol",
+                  "ASCSubOrder": "Black",
+                  "SoilType": "Black Vertosol",
+                  "LocalName": null,
+                  "Site": "Norwin",
+                  "NearestTown": "Norwin",
+                  "Region": "Darling Downs and Granite Belt",
+                  "State": "Queensland",
+                  "Country": "Australia",
+                  "NaturalVegetation": "Qld. Bluegrass, possible Qld. Blue gum",
+                  "ApsoilNumber": "900",
+                  "Latitude": -27.581836,
+                  "Longitude": 151.320206,
+                  "LocationAccuracy": " +/- 20m",
+                  "YearOfSampling": null,
+                  "DataSource": "CSIRO Sustainable Ecosystems, Toowoomba; Characteriesd as part of the GRDC funded project\"Doing it better, doing it smarter, managing soil water in Australian agriculture' 2011",
+                  "Comments": "OC, CLL for all crops estimated-based on Bongeen Mywybilla Soil No1",
+                  "Name": "Soil",
+                  "ResourceName": null,
+                  "Children": [
+                    {
+                      "$type": "Models.Soils.Physical, Models",
+                      "Thickness": [
+                        150.0,
+                        150.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0
+                      ],
+                      "ParticleSizeSand": [
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0
+                      ],
+                      "ParticleSizeSilt": [
+                        65.0,
+                        65.0,
+                        65.0,
+                        65.0,
+                        65.0,
+                        65.0,
+                        65.0
+                      ],
+                      "ParticleSizeClay": [
+                        30.0,
+                        30.0,
+                        30.0,
+                        30.0,
+                        30.0,
+                        30.0,
+                        30.0
+                      ],
+                      "Rocks": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "Texture": null,
+                      "BD": [
+                        1.011,
+                        1.071,
+                        1.094,
+                        1.159,
+                        1.173,
+                        1.163,
+                        1.187
+                      ],
+                      "AirDry": [
+                        0.13,
+                        0.199,
+                        0.28,
+                        0.28,
+                        0.28,
+                        0.28,
+                        0.28
+                      ],
+                      "LL15": [
+                        0.261,
+                        0.248,
+                        0.28,
+                        0.28,
+                        0.28,
+                        0.28,
+                        0.28
+                      ],
+                      "DUL": [
+                        0.521,
+                        0.497,
+                        0.488,
+                        0.48,
+                        0.472,
+                        0.457,
+                        0.452
+                      ],
+                      "SAT": [
+                        0.589,
+                        0.566,
+                        0.557,
+                        0.533,
+                        0.527,
+                        0.531,
+                        0.522
+                      ],
+                      "KS": [
+                        20.0,
+                        20.0,
+                        20.0,
+                        20.0,
+                        20.0,
+                        20.0,
+                        20.0
+                      ],
+                      "BDMetadata": null,
+                      "AirDryMetadata": null,
+                      "LL15Metadata": null,
+                      "DULMetadata": null,
+                      "SATMetadata": null,
+                      "KSMetadata": null,
+                      "RocksMetadata": [
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated"
+                      ],
+                      "TextureMetadata": null,
+                      "ParticleSizeSandMetadata": [
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated"
+                      ],
+                      "ParticleSizeSiltMetadata": [
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated"
+                      ],
+                      "ParticleSizeClayMetadata": [
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated"
+                      ],
+                      "Name": "Physical",
+                      "ResourceName": null,
+                      "Children": [
+                        {
+                          "$type": "Models.Soils.SoilCrop, Models",
+                          "LL": [
+                            0.261,
+                            0.248,
+                            0.28,
+                            0.306,
+                            0.36,
+                            0.392,
+                            0.446
+                          ],
+                          "KL": [
+                            0.06,
+                            0.06,
+                            0.06,
+                            0.04,
+                            0.04,
+                            0.02,
+                            0.01
+                          ],
+                          "XF": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                          ],
+                          "LLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "KLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "XFMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "Name": "WheatSoil",
+                          "ResourceName": null,
+                          "Children": [],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        },
+                        {
+                          "$type": "Models.Soils.SoilCrop, Models",
+                          "LL": [
+                            0.261,
+                            0.248,
+                            0.28,
+                            0.306,
+                            0.36,
+                            0.392,
+                            0.446
+                          ],
+                          "KL": [
+                            0.06,
+                            0.06,
+                            0.06,
+                            0.04,
+                            0.04,
+                            0.02,
+                            0.01
+                          ],
+                          "XF": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                          ],
+                          "LLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "KLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "XFMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "Name": "MaizeSoil",
+                          "ResourceName": null,
+                          "Children": [],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        },
+                        {
+                          "$type": "Models.Soils.SoilCrop, Models",
+                          "LL": [
+                            0.261,
+                            0.248,
+                            0.28,
+                            0.347808,
+                            0.36563007999999997,
+                            0.3790083799999999,
+                            0.39018448
+                          ],
+                          "KL": [
+                            0.07,
+                            0.07,
+                            0.07,
+                            0.05,
+                            0.05,
+                            0.04,
+                            0.03
+                          ],
+                          "XF": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                          ],
+                          "LLMetadata": [
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated"
+                          ],
+                          "KLMetadata": [
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated"
+                          ],
+                          "XFMetadata": [
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated"
+                          ],
+                          "Name": "SorghumSoil",
+                          "ResourceName": null,
+                          "Children": [],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        },
+                        {
+                          "$type": "Models.Soils.SoilCrop, Models",
+                          "LL": [
+                            0.261,
+                            0.248,
+                            0.28,
+                            0.31295999999999996,
+                            0.33634719999999996,
+                            0.3542207,
+                            0.3772392
+                          ],
+                          "KL": [
+                            0.1,
+                            0.1,
+                            0.1,
+                            0.1,
+                            0.09,
+                            0.07,
+                            0.05
+                          ],
+                          "XF": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                          ],
+                          "LLMetadata": [
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated"
+                          ],
+                          "KLMetadata": [
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated"
+                          ],
+                          "XFMetadata": [
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated",
+                            "Estimated"
+                          ],
+                          "Name": "CottonSoil",
+                          "ResourceName": null,
+                          "Children": [],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        }
+                      ],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.WaterModel.WaterBalance, Models",
+                      "SummerDate": "1-Nov",
+                      "SummerU": 5.0,
+                      "SummerCona": 5.0,
+                      "WinterDate": "1-Apr",
+                      "WinterU": 5.0,
+                      "WinterCona": 5.0,
+                      "DiffusConst": 40.0,
+                      "DiffusSlope": 16.0,
+                      "Salb": 0.12,
+                      "CN2Bare": 73.0,
+                      "CNRed": 20.0,
+                      "CNCov": 0.8,
+                      "DischargeWidth": "NaN",
+                      "CatchmentArea": "NaN",
+                      "PSIDul": -100.0,
+                      "Thickness": [
+                        150.0,
+                        150.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0
+                      ],
+                      "SWCON": [
+                        0.3,
+                        0.3,
+                        0.3,
+                        0.3,
+                        0.3,
+                        0.3,
+                        0.3
+                      ],
+                      "KLAT": null,
+                      "Name": "SoilWater",
+                      "ResourceName": "WaterBalance",
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Soils.Organic, Models",
+                      "FOMCNRatio": 40.0,
+                      "Thickness": [
+                        150.0,
+                        150.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0
+                      ],
+                      "Carbon": [
+                        1.2,
+                        0.96,
+                        0.6,
+                        0.3,
+                        0.18,
+                        0.12,
+                        0.12
+                      ],
+                      "CarbonUnits": 0,
+                      "SoilCNRatio": [
+                        12.0,
+                        12.0,
+                        12.0,
+                        12.0,
+                        12.0,
+                        12.0,
+                        12.0
+                      ],
+                      "FBiom": [
+                        0.04,
+                        0.02,
+                        0.02,
+                        0.02,
+                        0.01,
+                        0.01,
+                        0.01
+                      ],
+                      "FInert": [
+                        0.4,
+                        0.6,
+                        0.8,
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "FOM": [
+                        347.129,
+                        270.344,
+                        163.972,
+                        99.454,
+                        60.322,
+                        36.587,
+                        22.191
+                      ],
+                      "CarbonMetadata": null,
+                      "FOMMetadata": null,
+                      "Name": "Organic",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Soils.Chemical, Models",
+                      "Thickness": [
+                        150.0,
+                        150.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0
+                      ],
+                      "PH": [
+                        8.0,
+                        8.0,
+                        8.0,
+                        8.0,
+                        8.0,
+                        8.0,
+                        8.0
+                      ],
+                      "PHUnits": 0,
+                      "EC": null,
+                      "ESP": null,
+                      "CEC": null,
+                      "ECMetadata": null,
+                      "CLMetadata": null,
+                      "CECMetadata": null,
+                      "ESPMetadata": null,
+                      "PHMetadata": null,
+                      "Name": "Chemical",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Soils.Water, Models",
+                      "Thickness": [
+                        150.0,
+                        150.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0
+                      ],
+                      "InitialValues": [
+                        0.469,
+                        0.447,
+                        0.446,
+                        0.44,
+                        0.434,
+                        0.422,
+                        0.418
+                      ],
+                      "FilledFromTop": false,
+                      "Name": "Water",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Soils.Nutrients.Nutrient, Models",
+                      "Name": "Nutrient",
+                      "ResourceName": "Nutrient",
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Soils.Solute, Models",
+                      "Thickness": [
+                        150.0,
+                        150.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0
+                      ],
+                      "InitialValues": [
+                        80.0,
+                        15.0,
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "InitialValuesUnits": 1,
+                      "WaterTableConcentration": 0.0,
+                      "D0": 0.0,
+                      "Exco": null,
+                      "FIP": null,
+                      "DepthConstant": 0.0,
+                      "MaxDepthSoluteAccessible": 0.0,
+                      "RunoffEffectivenessAtMovingSolute": 0.0,
+                      "MaxEffectiveRunoff": 0.0,
+                      "ConcInSolution": null,
+                      "Name": "NO3",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Soils.Solute, Models",
+                      "Thickness": [
+                        150.0,
+                        150.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0
+                      ],
+                      "InitialValues": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "InitialValuesUnits": 1,
+                      "WaterTableConcentration": 0.0,
+                      "D0": 0.0,
+                      "Exco": null,
+                      "FIP": null,
+                      "DepthConstant": 0.0,
+                      "MaxDepthSoluteAccessible": 0.0,
+                      "RunoffEffectivenessAtMovingSolute": 0.0,
+                      "MaxEffectiveRunoff": 0.0,
+                      "ConcInSolution": null,
+                      "Name": "NH4",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Soils.Solute, Models",
+                      "Thickness": [
+                        150.0,
+                        150.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0
+                      ],
+                      "InitialValues": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "InitialValuesUnits": 1,
+                      "WaterTableConcentration": 0.0,
+                      "D0": 0.0,
+                      "Exco": null,
+                      "FIP": null,
+                      "DepthConstant": 0.0,
+                      "MaxDepthSoluteAccessible": 0.0,
+                      "RunoffEffectivenessAtMovingSolute": 0.0,
+                      "MaxEffectiveRunoff": 0.0,
+                      "ConcInSolution": null,
+                      "Name": "Urea",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Soils.SoilTemp.SoilTemperature, Models",
+                      "Thickness": null,
+                      "InitialValues": null,
+                      "Name": "Temperature",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    }
+                  ],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Fertiliser, Models",
+                  "Name": "Fertiliser",
+                  "ResourceName": "Fertiliser",
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Irrigation, Models",
+                  "Name": "Irrigation",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Surface.SurfaceOrganicMatter, Models",
+                  "SurfOM": [],
+                  "Canopies": [],
+                  "InitialResidueName": "wheat_stubble",
+                  "InitialResidueType": "wheat",
+                  "InitialResidueMass": 500.0,
+                  "InitialStandingFraction": 0.0,
+                  "InitialCPR": 0.0,
+                  "InitialCNR": 100.0,
+                  "Name": "SurfaceOrganicMatter",
+                  "ResourceName": "SurfaceOrganicMatter",
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.PMF.Plant, Models",
+                  "Name": "Maize",
+                  "ResourceName": "Maize",
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.MicroClimate, Models",
+                  "a_interception": 0.0,
+                  "b_interception": 1.0,
+                  "c_interception": 0.0,
+                  "d_interception": 0.0,
+                  "SoilHeatFluxFraction": 0.4,
+                  "MinimumHeightDiffForNewLayer": 0.0,
+                  "NightInterceptionFraction": 0.5,
+                  "ReferenceHeight": 2.0,
+                  "Name": "MicroClimate",
+                  "ResourceName": "MicroClimate",
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Manager, Models",
+                  "CodeArray": [
+                    "using APSIM.Numerics;",
+                    "using Models.Climate;",
+                    "using APSIM.Shared.Utilities;",
+                    "using Models.Utilities;",
+                    "using Models.WaterModel;",
+                    "using Models.Soils.Nutrients;",
+                    "using Models.Soils;",
+                    "using Models.Surface;",
+                    "using Models.PMF.Organs;",
+                    "using Models.PMF;",
+                    "using Models.Core;",
+                    "using System;",
+                    "using System.Linq;",
+                    "using Models.Interfaces;",
+                    "",
+                    "namespace Models",
+                    "{",
+                    "    [Serializable]",
+                    "    public class Script : Model",
+                    "    {",
+                    "        [Link] private Clock Clock;",
+                    "        [Link] private Fertiliser Fertiliser;",
+                    "        [Link] private Summary Summary;",
+                    "        [Link] private SimpleWeather Weather;",
+                    "        [Link(ByName = true)] private Plant Maize;",
+                    "        [Link(ByName = true)] private ReproductiveOrgan Grain;",
+                    "        [Link] private Soil Soil;",
+                    "        [Link] private Nutrient Nutrient;",
+                    "        [Link] private ISoilWater waterBalance;",
+                    "        [Link] private Irrigation Irrigation;",
+                    "        [Link] private SurfaceOrganicMatter SurfaceOrganicMatter;",
+                    "        ",
+                    "        [Link] private Zone myPaddockZone;",
+                    "        [Link] private WaterBalance myWaterBalance ;",
+                    "        [Link] private Physical myPhysical;",
+                    "",
+                    "        private Accumulator accumulatedRain;",
+                    "        ",
+                    "        [Separator(\"Crop management\")]",
+                    "        [Description(\"Start of sowing window (d-mmm)\")]",
+                    "        public string StartDate { get; set;}",
+                    "        [Description(\"End of sowing window (d-mmm)\")]",
+                    "        public string EndDate { get; set;}",
+                    "        [Description(\"Minimum extractable soil water for sowing (mm)\")]",
+                    "        public double MinESW { get; set;}",
+                    "        [Description(\"Accumulated rainfall required for sowing (mm)\")]",
+                    "        public double MinRain { get; set;}",
+                    "        [Description(\"Duration of rainfall accumulation (d)\")]",
+                    "        public int RainDays { get; set;}",
+                    "        ",
+                    "        [Description(\"Cultivar to be sown\")]",
+                    "        [Display(Type=DisplayType.CultivarName, PlantName = \"Maize\")]",
+                    "        public string CultivarName { get; set;}",
+                    "",
+                    "        [Description(\"Sowing depth (mm)\")]",
+                    "        public double SowingDepth { get; set;}        ",
+                    "",
+                    "        [Description(\"Row spacing (mm)\")]",
+                    "        public double RowSpacing { get; set;}    ",
+                    "",
+                    "        [Description(\"Plant population (/m2)\")]",
+                    "        public double Population { get; set;}    ",
+                    "",
+                    "        [Description(\"N target at sowing (kg/ha)\")]",
+                    "        public double SowingN { get; set;}",
+                    "            ",
+                    "        [Separator(\"Weeds - fallow cost of control\")]",
+                    "        [Description(\"Rainfall amount for germination (mm over above days)\")]",
+                    "        public double rainAmount{get; set;} ",
+                    "",
+                    "        [Description(\"Thermal time to seed set (dd)\")]",
+                    "        public double ttSum{get; set;} ",
+                    "",
+                    "        [Description(\"Surface soil water threshold for weed death (0-1)\")]",
+                    "        public double swFrac{get; set;} ",
+                    "       ",
+                    "        [Description(\"Herbicide rate of application (l/ha)\")]",
+                    "        public double controlRate{get; set;} ",
+                    "",
+                    "        [Description(\"CO2 conversion rate (* kg.chem => kg.co2_e)\")]",
+                    "        public double HerbicideCO2_conv { get; set; }",
+                    "        ",
+                    "         ",
+                    "        [Separator(\"Economics - costs &amp; prices\")]",
+                    "        [Description(\"Sowing cost ($/ha)\")]",
+                    "        public double SowingCost { get; set; }",
+                    "        ",
+                    "        [Description(\"Harvest cost ($/ha)\")]",
+                    "        public double HarvestingCost { get; set; }",
+                    "        ",
+                    "        [Description(\"Tillage (disc incorp) cost ($/ha)\")]",
+                    "        public double TillageCost { get; set; }",
+                    "        ",
+                    "        [Description(\"Weed spraying cost ($/ha)\")]",
+                    "        public double WeedingCost { get; set; }",
+                    "        ",
+                    "        [Description(\"Weed chemical cost ($/l)\")]",
+                    "        public double WeedChemicalCost { get; set; }",
+                    "        ",
+                    "        [Description(\"Fertiliser Cost ($/t NO3)\")]",
+                    "        public double FertiliserCost { get; set; }",
+                    "        ",
+                    "        [Description(\"Fertiliser Application cost ($/ha)\")]",
+                    "        public double FertiliserApplicationCost { get; set; }",
+                    "",
+                    "        [Description(\"Grain Price ($/t)\")]",
+                    "        public double GrainPrice { get; set; }",
+                    "        ",
+                    "        [Description(\"Initial Balance ($)\")]",
+                    "        public double InitialCashBalance { get; set; }",
+                    "",
+                    "        // The (cumulative) amount of weedicide used ",
+                    "        public double ChemicalApplied {get; private set;}       ",
+                    "",
+                    "        private bool afterInit = false;",
+                    "        private int daysSinceHarvest;",
+                    "        ",
+                    "        [Units(\"$\")]",
+                    "        public double CashBalance {get; set;}",
+                    "",
+                    "",
+                    "        private double[] CStart;",
+                    "        private double[] dlt_carbon_tot;",
+                    "        private double[] n2o_tot;",
+                    "",
+                    "",
+                    "        [EventSubscribe(\"StartOfSimulation\")]",
+                    "        private void OnStartOfSimulation(object sender, EventArgs e)",
+                    "        {",
+                    "            accumulatedRain =  new Accumulator(this, \"[Weather].Rain\", RainDays);",
+                    "            weedsGerminated =  false;",
+                    "            weedsTT = 0;",
+                    "            afterInit = true;",
+                    "            ChemicalApplied = 0;",
+                    "            daysSinceHarvest = -1;",
+                    "            CashBalance = InitialCashBalance;",
+                    "        }",
+                    "            ",
+                    "        [EventSubscribe(\"StartOfFirstDay\")]",
+                    "        private void OnStartOfFirstDay(object sender, EventArgs e)",
+                    "        {",
+                    "            CStart = Nutrient.TotalC.ToArray();",
+                    "            dlt_carbon_tot = new double [CStart.Length];",
+                    "            n2o_tot= new double [CStart.Length];",
+                    "        }",
+                    "       ",
+                    "        [EventSubscribe(\"DoManagement\")]",
+                    "        public void OnDoManagement(object sender, EventArgs e)",
+                    "        {",
+                    "            if (daysSinceHarvest >= 0)",
+                    "               daysSinceHarvest++;",
+                    "               ",
+                    "            accumulatedRain.Update();",
+                    "            ",
+                    "            checkWeeds();",
+                    "            ",
+                    "            // Not for RL:",
+                    "            if (DateUtilities.WithinDates(StartDate,Clock.Today,EndDate) &&",
+                    "                !Maize.IsAlive &&",
+                    "                MathUtilities.Sum(waterBalance.ESW) > MinESW &&",
+                    "                accumulatedRain.Sum > MinRain)",
+                    "            {",
+                    "               doSowing();",
+                    "            }",
+                    "            ",
+                    "            if (Maize.IsReadyForHarvesting)",
+                    "            {",
+                    "               //                    ha              $/t          g/m2 -> kg/ha -> t/ha",
+                    "               CashBalance += myPaddockZone.Area * GrainPrice * (Grain.Wt * 10) / 1000;   ",
+                    "               Maize.Harvest();",
+                    "               Maize.EndCrop();",
+                    "               CashBalance -= HarvestingCost * myPaddockZone.Area;",
+                    "               Summary.WriteMessage(this, $\"Harvested crop\", MessageType.Diagnostic);",
+                    "               daysSinceHarvest = 0;",
+                    "            }",
+                    "        }",
+                    "        ",
+                    "        [EventSubscribe(\"EndOfDay\")]",
+                    "        public void OnEndOfDay(object sender, EventArgs e)",
+                    "        {",
+                    "            var TotalC = Nutrient.TotalC;",
+                    "            var N2Oatm = Nutrient.N2Oatm; ",
+                    "            for (var i = 0; i < TotalC.Count; i++) { ",
+                    "               dlt_carbon_tot[i] = TotalC[i] - CStart[i];",
+                    "               n2o_tot[i] += N2Oatm[i];",
+                    "            }",
+                    "        }",
+                    "        ",
+                    "        public void doSowing()",
+                    "        {",
+                    "            checkSOM();",
+                    "               ",
+                    "            KillWeeds(); // probably should have happened a few days previously..",
+                    "               ",
+                    "            Maize.Sow(population:Population, cultivar:CultivarName, depth:SowingDepth, rowSpacing:RowSpacing);",
+                    "               ",
+                    "            CashBalance -= SowingCost * myPaddockZone.Area;",
+                    "            topUpFert(SowingN);",
+                    "            Summary.WriteMessage(this, $\"Sowed crop\", MessageType.Diagnostic);",
+                    "            daysSinceHarvest = -1;    ",
+                    "        }        ",
+                    "        ",
+                    "        // Ensure we dont have excessive amounts of SOM at sowing",
+                    "        public void checkSOM()",
+                    "        {",
+                    "            if (SurfaceOrganicMatter.Wt > 5000) {",
+                    "               SurfaceOrganicMatter.Incorporate(0.9, 200);",
+                    "               CashBalance -= TillageCost * myPaddockZone.Area;",
+                    "               Summary.WriteMessage(this, $\"Tilled residues, {SurfaceOrganicMatter.Wt} kg/ha remaining\", MessageType.Diagnostic);",
+                    "            }",
+                    "        }",
+                    "        ",
+                    "        // Top up the soil N to this amount                ",
+                    "        public void topUpFert(double Amount /* in kg/ha*/)",
+                    "        {",
+                    "            var no3 = Nutrient.NO3.kgha.Sum();",
+                    "            var deficit = Math.Max(0.0, Amount - no3);",
+                    "            if (deficit > 0) {",
+                    "               Fertiliser.Apply(amount: deficit, type: \"NO3N\");",
+                    "               //                 $/kg            kg/ha    kg->t      ha  ",
+                    "               CashBalance -= (FertiliserCost * deficit / 1000) * myPaddockZone.Area +",
+                    "               //                 $/ha                        ha  ",
+                    "                               FertiliserApplicationCost * myPaddockZone.Area;",
+                    "               Summary.WriteMessage(this, $\"Added {deficit} kg/ha of NO3\", MessageType.Diagnostic);",
+                    "            }",
+                    "        }",
+                    " ",
+                    "        // CO2 Sources:",
+                    "        // - C sequestration",
+                    "        // - N2O equivalent",
+                    "        // - herbicide/pesticide equivalent",
+                    "        // - diesel equivalent      ",
+                    "        [Units(\"t\")]",
+                    "        public double CO2_e {",
+                    "          get {",
+                    "            var tot = ",
+                    "              (-1 * dlt_carbon_tot.Sum() * 3.67 +     ",
+                    "               n2o_tot.Sum() * 298 +",
+                    "               HerbicideCO2_conv * ChemicalApplied /*+",
+                    "               2.68 * DieselUsed */) / 1000;",
+                    "            return (tot);",
+                    "          } ",
+                    "          private set {}",
+                    "        }",
+                    "",
+                    "        // Weeds-------------------",
+                    "        private bool weedsGerminated;",
+                    "        private double weedsTT;",
+                    "        ",
+                    "        private void checkWeeds () {",
+                    "          if (!Maize.IsAlive && daysSinceHarvest > 30) {",
+                    "",
+                    "            if (! weedsGerminated && accumulatedRain.Sum >= rainAmount) {",
+                    "                weedsGerminated = true;",
+                    "                weedsTT = 0;",
+                    "                Summary.WriteMessage(this, $\"Weeds germinating\", MessageType.Diagnostic);",
+                    "",
+                    "            } else if (weedsGerminated) {",
+                    "                // Thermal time calc",
+                    "                weedsTT += (Weather.MaxT + Weather.MinT) / 2;",
+                    "         ",
+                    "                // Surface SW calc",
+                    "                var ll = myPhysical.LL15[0];",
+                    "                var dul = myPhysical.DUL[0];",
+                    "                var sw = myWaterBalance.SW[0];",
+                    "                var swf = (sw-ll)/(dul-ll);",
+                    "         ",
+                    "                if (swf < swFrac) {",
+                    "                    // kill off weeds",
+                    "                    weedsGerminated = false;",
+                    "                    Summary.WriteMessage(this, $\"Weeds die\", MessageType.Diagnostic);",
+                    "                } else if (weedsTT > ttSum) {",
+                    "                    // Weeds are mature - spray them",
+                    "                    ChemicalApplied += controlRate * myPaddockZone.Area;",
+                    "                    ",
+                    "                    CashBalance -= WeedChemicalCost * ChemicalApplied + ",
+                    "                                      WeedingCost * myPaddockZone.Area;",
+                    "",
+                    "                    Summary.WriteMessage(this, $\"Weeds mature - sprayed out.\", MessageType.Diagnostic);",
+                    "                    weedsGerminated = false;",
+                    "                    weedsTT = 0;",
+                    "                }",
+                    "            } ",
+                    "          }  ",
+                    "        }",
+                    "        ",
+                    "        private void KillWeeds() {",
+                    "            if (weedsGerminated) {",
+                    "               ChemicalApplied += controlRate * myPaddockZone.Area;",
+                    "               CashBalance -= WeedingCost * myPaddockZone.Area;",
+                    "",
+                    "               weedsGerminated = false;",
+                    "               weedsTT = 0;",
+                    "            }",
+                    "        }",
+                    "    }",
+                    "}"
+                  ],
+                  "Parameters": [
+                    {
+                      "Key": "StartDate",
+                      "Value": "1-nov"
+                    },
+                    {
+                      "Key": "EndDate",
+                      "Value": "30-dec"
+                    },
+                    {
+                      "Key": "MinESW",
+                      "Value": "100"
+                    },
+                    {
+                      "Key": "MinRain",
+                      "Value": "25"
+                    },
+                    {
+                      "Key": "RainDays",
+                      "Value": "5"
+                    },
+                    {
+                      "Key": "CultivarName",
+                      "Value": "Pioneer_3153"
+                    },
+                    {
+                      "Key": "SowingDepth",
+                      "Value": "30"
+                    },
+                    {
+                      "Key": "RowSpacing",
+                      "Value": "1000"
+                    },
+                    {
+                      "Key": "Population",
+                      "Value": "6"
+                    },
+                    {
+                      "Key": "SowingN",
+                      "Value": "150"
+                    },
+                    {
+                      "Key": "rainAmount",
+                      "Value": "25"
+                    },
+                    {
+                      "Key": "ttSum",
+                      "Value": "250"
+                    },
+                    {
+                      "Key": "swFrac",
+                      "Value": "0.5"
+                    },
+                    {
+                      "Key": "controlRate",
+                      "Value": "1.6"
+                    },
+                    {
+                      "Key": "HerbicideCO2_conv",
+                      "Value": "22.6"
+                    },
+                    {
+                      "Key": "SowingCost",
+                      "Value": "533"
+                    },
+                    {
+                      "Key": "HarvestingCost",
+                      "Value": "157"
+                    },
+                    {
+                      "Key": "TillageCost",
+                      "Value": "15"
+                    },
+                    {
+                      "Key": "WeedingCost",
+                      "Value": "8"
+                    },
+                    {
+                      "Key": "WeedChemicalCost",
+                      "Value": "6.05"
+                    },
+                    {
+                      "Key": "FertiliserCost",
+                      "Value": "1080"
+                    },
+                    {
+                      "Key": "FertiliserApplicationCost",
+                      "Value": "7"
+                    },
+                    {
+                      "Key": "GrainPrice",
+                      "Value": "400"
+                    },
+                    {
+                      "Key": "InitialCashBalance",
+                      "Value": "1000"
+                    }
+                  ],
+                  "Name": "Manager",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                }
+              ],
+              "Enabled": true,
+              "ReadOnly": false
+            }
+          ],
+          "Enabled": true,
+          "ReadOnly": false
+        }
+      ],
+      "Enabled": true,
+      "ReadOnly": false
+    }
+  ],
+  "Enabled": true,
+  "ReadOnly": false
+}

@@ -1,0 +1,2 @@
+[gymnasium.envs]
+GymAPSIM-v0 = Gym_APSIM.envs:GymAPSIMEnv

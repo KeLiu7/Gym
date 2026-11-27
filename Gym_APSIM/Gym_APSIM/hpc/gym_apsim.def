@@ -1,0 +1,54 @@
+Bootstrap: docker
+From: ubuntu:24.04
+
+%files
+    /home/cjderringer/research/ApsimX /ApsimX
+    /home/cjderringer/research/Gym_APSIM /Gym_APSIM
+
+%post
+    apt-get update
+
+    # Installing the correct version of python
+    apt-get install software-properties-common -y
+    add-apt-repository ppa:deadsnakes/ppa
+    apt-get update
+    apt-get install python3.10 -y
+    apt-get install python3.10-venv -y
+
+    # Creating our gym_apsim virtual environment
+    python3.10 -m venv .apsim_env
+    . .apsim_env/bin/activate
+
+    # Installing the dotnet sdk version 8.0 for building ApsimNG
+    apt-get install -y dotnet-sdk-8.0
+
+    # Installing libgtk for running ApsimNG
+    apt-get install -y libgtk-3-0
+
+    # Installing git
+    apt-get install -y git
+
+    # Building Apsim in our environment
+    cd ApsimX
+    dotnet build
+    dotnet nuget locals all --clear
+    cd ..
+
+    # Installing Gym_APSIM
+    cd ../Gym_APSIM
+    pip install -e . --no-cache-dir
+
+    # Creating a local temp directory for APSIM to use
+    mkdir -p /local/tmp
+    chmod 777 /local/tmp
+
+%environment
+    # Setting environment variables to be used by config.py code
+    export APSIM_DIR="/ApsimX"
+    export TB_LOG_DIR="/Gym_APSIM/Gym_APSIM/logging/tb_logs"
+
+%runscript
+    cd ../../../
+    . .apsim_env/bin/activate
+    cd Gym_APSIM/Gym_APSIM/envs
+    exec python dqn_training.py "$@"
