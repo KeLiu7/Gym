@@ -1,0 +1,67 @@
+0: Note: APSIMX和Gym_APSIM克隆到同一个文件夹（$PWD）下（/home/huhu/Gym）
+
+1: 下载源文件
+    cd  /home/huhu/Gym
+    Colne APSIMX: git clone https://github.com/derringercj/ApsimX.git
+    下载Gym源码: git clone https://github.com/derringercj/Gym_APSIM.git / https://github.com/derringercj/Gym_APSIM
+    修改/home/huhu/Gym/ApsimX/bin/Release 为 /home/huhu/Gym/ApsimX/bin/Debug
+
+2：Installing the correct version of python
+    sudo apt-get install software-properties-common -y
+    sudo add-apt-repository ppa:deadsnakes/ppa
+    sudo apt-get update
+    sudo apt-get install python3.10 -y
+    sudo apt-get install python3.10-venv -y
+
+3： Creating our gym_apsim virtual environment
+    python3.10 -m venv .apsim_env
+    . /home/huhu/Gym/.apsim_env/bin/activate
+
+4： Installing the dotnet sdk version 8.0 for building ApsimNG
+    sudo apt-get install -y dotnet-sdk-8.0
+
+5： Installing libgtk for running ApsimNG
+    sudo  apt-get install -y libgtk-3-0
+
+6： Building Apsim in our environment
+    cd /home/huhu/Gym/ApsimX
+    dotnet nuget locals all --clear
+    dotnet restore ApsimX.sln -p:NuGetAudit=false
+    dotnet build -c Release -p:TreatWarningsAsErrors=false --no-restore
+
+7：To access GUI of ApsimX, run
+    /home/huhu/Gym/ApsimX/bin/Debug/net8.0/ApsimNG
+
+8: Installing Gym_APSIM
+    cd /home/huhu/Gym/Gym_APSIM
+    pip3.10 install "torch==2.7.0" --no-cache-dir --default-timeout=1000000
+    pip3.10 install -e . --no-cache-dir --default-timeout=1000000
+    pip3.10 install -r requirements.txt --default-timeout=1000000
+    pip3.10 install -r requirements-pytorch.txt --default-timeout=1000000
+
+9: 设置环境变量
+    echo 'export APSIM_DIR="/home/huhu/Gym/ApsimX"' >> ~/.bashrc
+    echo 'export TB_LOG_DIR="/home/huhu/Gym/Gym_APSIM/Gym_APSIM/logging/tb_logs"' >> ~/.bashrc
+    source ~/.bashrc
+
+10: 安装必要的软件
+    sudo apt-get install libgtksourceview-4-dev # 不安装的话部分图形界面显示错误
+
+11: 强化学习
+    # 运行
+        cd /home/huhu/Gym/Gym_APSIM/Gym_APSIM/envs
+        python dqn_training.py --reward_func with_N_leaching
+
+        cd /home/huhu/Gym/Gym_APSIM/Gym_APSIM/envs_huhu
+        python dqn_training.py --reward_func with_N_leaching
+
+    # 可视化运行过程
+        cd /home/huhu/Gym/Gym_APSIM/Gym_APSIM/envs
+        . /home/huhu/Gym/.apsim_env/bin/activate
+        tensorboard --logdir=$TB_LOG_DIR # http://localhost:6006/
+
+    # 模型评估
+        python model_evaluation.py --model_path /home/huhu/Gym/Gym_APSIM/Gym_APSIM/logging/models/DQN-Maize-GymAPSIM-with_N_leaching-1eps:2026-07-16.zip --env_stats_path /home/huhu/Gym/Gym_APSIM/Gym_APSIM/logging/normalization_stats/normalized_stats:Maize:with_N_leaching:2026-07-16.pkl --reward_func with_N_leaching
+
+    # 可视化评估
+        python eval_vis.py
