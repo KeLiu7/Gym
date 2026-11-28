@@ -104,3 +104,12 @@ If you're interested in observing the state of the APSIM simulation day by day b
 python eval_vis.py
 ```
 This runs the eval_vis file which will display a list of the possible state variables. The user will enter the values they want to observe in a comma separated list exactly as they are displayed in the list. The program will then display/save the graphs via matplotlib
+
+## Updates (site-independent tooling)
+
+- **Bundled simulation file**: `Gym_APSIM/apsim/ZMQ-sync.apsimx` is used by default (SWIMSetLowerBC disabled, `cumirrig` added to the Manager script, weather path relative to the file). Point `$APSIM_FILE` at another `.apsimx` to use a different site.
+- **Episode mode**: `EPISODE_MODE=simulation` (default, one episode = the whole APSIM run) or `EPISODE_MODE=season` (one episode = one season, ending at harvest; the next episode continues the same run).
+- **Extra observation features** (appended at the end of the observation): days after sowing, fertilizations this season, and whether fertilizing is allowed today.
+- **Training arguments**: `python dqn_training.py --reward_func with_N_leaching --episodes 1000 --seed 1`
+- **Baseline search**: `python baseline_search.py --reward_func with_N_leaching` runs a grid of fixed N rate × timing × irrigation-rule policies and writes `logging/baselines/baselines_<reward_func>.csv`, sorted by reward.
+- **Plots**: `python plot_results.py --monitor <monitor.csv> --baselines <baselines.csv>` writes a training curve and a day-by-day evaluation figure to `logging/figures/`.

@@ -22,6 +22,7 @@ def _new_info():
         "cumulative_yield"  : 0,
         "fert_applied"      : 0,  # 本步实际施氮量 (经过 FertilizationRestrictions 之后)
         "irrig_applied"     : 0,  # 本步实际灌溉量
+        "sim_finished"      : False,  # 整个 APSIM 模拟是否已结束
     }
 
 
@@ -36,6 +37,8 @@ class GymAPSIMEnv(gym.Env):
         self.current_fertilizations = 0 # 当前季施肥次数
         self.day_of_year = 0 # 当前日序数
         self.crop_dead = False # 上一步作物是否已死亡
+        self.das = 0 # 播后天数
+        self.sim_active = False # APSIM 模拟是否正在进行 (一季一个回合时, 回合之间模拟不中断)
         self.last_state = np.zeros(STATE_DIM, dtype=np.float32)
         self.info = _new_info()
 
@@ -94,25 +97,54 @@ class GymAPSIMEnv(gym.Env):
         else:
             raise RuntimeError(f"Failed to retrieve state, received {msg!r}")
 
-    def reset(self, seed=None, options=None, **kwargs):
-        super().reset(seed=seed)
+    # 在观测末尾填入环境自己计算的特征 (见 config.EXTRA_FEATURES)
+    def _fill_extras(self, state):
+        base = STATE_DIM - len(EXTRA_FEATURES)
+        values = {
+            'das': self.das,
+            'fert_count': self.current_fertilizations,
+            'fert_allowed': float(fertilization_allowed(self.day_of_year, self.current_fertilizations)),
+        }
+        for k, name in enumerate(EXTRA_FEATURES):
+            state[base + k] = values[name]
+        return state
 
-        # APSIM 每次开始一个新模拟时会发送 connect
+    # 等待 APSIM 开始一个新模拟 (connect), 并返回第一天的状态
+    def _start_simulation(self):
         msg = self.socket.recv_string()
         if msg != "connect":
             raise RuntimeError(f"Failed to receive connect request, received {msg!r}")
         send_command(self.socket, "ok")
 
-        self.info = _new_info()
         self.current_fertilizations = 0
         self.crop_dead = False
 
         state = self.retrieve_state()
         if state is None:
             raise RuntimeError("Simulation finished immediately after connect")
+        self.sim_active = True
+        return state
 
-        # 查询真实日序数, 供 FertilizationRestrictions 判断第一步的施肥窗口
+    def reset(self, seed=None, options=None, **kwargs):
+        super().reset(seed=seed)
+
+        if self.sim_active:
+            # 一季一个回合: 上一回合在收获日结束, 模拟还在继续, 推进到下一天
+            send_command(self.socket, "resume")
+            state = self.retrieve_state()
+            if state is None:  # 恰好在这一天模拟结束
+                self.sim_active = False
+                state = self._start_simulation()
+        else:
+            # APSIM 每次开始一个新模拟时会发送 connect
+            state = self._start_simulation()
+
+        self.info = _new_info()
+
+        # 查询真实日序数和播后天数, 供施肥窗口判断和观测使用
         self.day_of_year = self._get('day')
+        self.das = self._get('das')
+        state = self._fill_extras(state)
         self.last_state = state
 
         return state, dict(self.info)
@@ -147,6 +179,7 @@ class GymAPSIMEnv(gym.Env):
         reward = 0
         terminated, truncated = False, False
         self.info['yield'] = 0
+        self.info['sim_finished'] = False
 
         # simulation has not yet ended
         if next_state is not None:
@@ -161,6 +194,7 @@ class GymAPSIMEnv(gym.Env):
             ready = self._get('ready')       # readiness for harvesting
             is_alive = self._get('isAlive')  # whether crop is alive
             das = self._get('das')           # days after sowing
+            self.das = das
 
             # 作物死亡 = 本季结束: 重置施肥次数, 否则计数会带到下一季, 导致下一季无法施肥
             # 只在"存活 -> 死亡"那一天重置一次, 避免死亡后每天都能重新施肥
@@ -180,13 +214,20 @@ class GymAPSIMEnv(gym.Env):
                 self.current_fertilizations = 0
                 reward += w1 * self.info['yield']
 
-            # 作物死亡时不截断回合: 多年模拟仍在继续, 死亡已通过"没有产量奖励"体现。
+                # 一季一个回合: 收获即回合结束 (下一回合由 reset() 接着推进模拟)
+                if EPISODE_MODE == "season":
+                    terminated = True
+
+            # 作物死亡时不截断回合: 模拟仍在继续, 死亡已通过"没有产量奖励"体现。
             # 在这里截断会让 reset() 在 APSIM 未结束时等待 connect, 导致 ZMQ 状态错误。
 
+            next_state = self._fill_extras(next_state)
             self.last_state = next_state
         else: # simulation ended by itself
             next_state = self.last_state.copy()
             terminated = True
+            self.sim_active = False
+            self.info['sim_finished'] = True
 
         return next_state, reward, terminated, truncated, dict(self.info)
 
