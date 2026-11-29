@@ -21,6 +21,9 @@ def parse_args():
                         choices=list(REWARD_WEIGHTS.keys())+['all'],
                         required=True,
                         help="Specify reward functions used to train RL agent; 'all' if want to use all reward functions")
+    parser.add_argument('--episodes', type=int, default=NUM_EPISODES,
+                        help=f"完整跑多少遍 APSIM 模拟 (默认 config.NUM_EPISODES={NUM_EPISODES})。总步数 = episodes * TIMESTEPS_PER_SIMULATION")
+    parser.add_argument('--seed', type=int, default=123, help="随机种子 (论文实验建议用 3-5 个不同种子)")
     args = parser.parse_args()
     return args
 
@@ -68,7 +71,7 @@ def main():
             env = gym.make("GymAPSIM-v0/Gym_APSIM-v0", render_mode=None, func_weights=weights, APSIM_Socket=socket)
             # 加限制
             env = FertilizationRestrictions(env) # 施肥次数和施肥时间窗口限制 (具体查看: filter_wrappers.py)
-            env = Monitor(env, f"{tb_log_save_path}/monitor")
+            env = Monitor(env, f"{tb_log_save_path}/monitor_{reward_func}_{EPISODE_MODE}_seed{args.seed}")
 
             vectorized = DummyVecEnv([lambda: env])
             # 奖励归一化使用的折扣因子要与 DQN 的 gamma 一致
@@ -77,7 +80,7 @@ def main():
             model = DQN(
                 "MlpPolicy", 
                 normalized_env, 
-                seed=123, # 随机设置随机数种子
+                seed=args.seed,
                 verbose=0, 
                 learning_rate=scheduler(STARTING_LR), 
                 buffer_size=MEMORY_SIZE,
@@ -93,9 +96,9 @@ def main():
                 policy_kwargs=dict(net_arch=[HIDDEN_DIM, HIDDEN_DIM, HIDDEN_DIM])
                 )
 
-            log_name = CROP_MODEL + "-DQN-" + reward_func
+            log_name = f"{CROP_MODEL}-DQN-{reward_func}-{EPISODE_MODE}-seed{args.seed}"
             print("开始学习: ")
-            model.learn(total_timesteps=(NUM_EPISODES*TIMESTEPS_PER_SIMULATION), log_interval=10, progress_bar=True, callback=EpisodeRewardCallback(), tb_log_name=log_name)
+            model.learn(total_timesteps=(args.episodes*TIMESTEPS_PER_SIMULATION), log_interval=10, progress_bar=True, callback=EpisodeRewardCallback(), tb_log_name=log_name)
 
             # Cleaning up after model training, printing logs
             terminate_apsim(apsim)
@@ -104,15 +107,17 @@ def main():
 
             # Save our trained model
             today = date.today()
-            normalized_env.save(f"{pkl_save_path}/normalized_stats:{CROP_MODEL}:{reward_func}:{today}.pkl")
-            model.save(f"{model_save_path}/DQN-{CROP_MODEL}-GymAPSIM-{reward_func}-{NUM_EPISODES}eps:{today}")
+            tag = f"{CROP_MODEL}_{reward_func}_{EPISODE_MODE}_{args.episodes}eps_seed{args.seed}_{today}"
+            normalized_env.save(f"{pkl_save_path}/normalized_stats_{tag}.pkl")
+            model.save(f"{model_save_path}/DQN_{tag}")
             model = None
 
     except KeyboardInterrupt:
         # 中断时同时保存模型和归一化统计 (评估时两者都需要)
         if model is not None:
-            model.save(f"{model_save_path}/DQN-{CROP_MODEL}-GymAPSIM-{reward_func}-interrupted")
-            normalized_env.save(f"{pkl_save_path}/normalized_stats:{CROP_MODEL}:{reward_func}:interrupted.pkl")
+            tag = f"{CROP_MODEL}_{reward_func}_{EPISODE_MODE}_seed{args.seed}_interrupted"
+            model.save(f"{model_save_path}/DQN_{tag}")
+            normalized_env.save(f"{pkl_save_path}/normalized_stats_{tag}.pkl")
     finally:
         # 无论正常结束、中断还是报错, 都关闭 APSIM 进程
         if apsim is not None:

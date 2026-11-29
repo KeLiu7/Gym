@@ -10,7 +10,10 @@ DOTNET = os.getenv("DOTNET", "/usr/bin/dotnet")
 APSIM_BUILD = os.getenv("APSIM_BUILD", "Debug")
 
 # Set up a listening server on a random port
-def start_apsim(apsim_dir):
+def start_apsim(apsim_dir, apsim_file=None):
+    if apsim_file is None:
+        from Gym_APSIM.envs.config import APSIM_FILE
+        apsim_file = APSIM_FILE
     apsim = {}
 
     # The simulation will connect back to this port:
@@ -28,7 +31,7 @@ def start_apsim(apsim_dir):
         f"{apsim_dir}/bin/{APSIM_BUILD}/net8.0/ApsimZMQServer.dll",
         "-p", apsim['random_port'],
         "-P", "interactive",
-        "-f", f"{apsim_dir}/Tests/Simulation/ZMQ-Sync/ZMQ-sync.apsimx"
+        "-f", apsim_file
     ])
 
     return apsim

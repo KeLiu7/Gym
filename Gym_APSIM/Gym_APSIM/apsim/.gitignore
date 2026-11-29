@@ -1,0 +1,4 @@
+# APSIM 运行时生成的输出数据库
+*.db
+*.db-shm
+*.db-wal
